@@ -1,0 +1,762 @@
+/* ==========================================================================
+   Ultra-Premium Modern Restructure
+   ========================================================================== */
+:root {
+    --primary: #1E3A8A; /* Navy Blue */
+    --secondary: #EA580C; /* Saffron/Orange */
+    --accent: #15803d; 
+    --dark: #1e293b;
+    --text-dark: #334155;
+    --text-light: #f8fafc;
+    --white: #ffffff;
+    
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    cursor: none; /* Hide default cursor for custom cursor */
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-color: var(--white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 800; 
+    text-transform: uppercase; 
+    line-height: 1.1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-heading {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   Custom Cursor
+   ========================================================================== */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+    mix-blend-mode: difference; /* Looks premium over light/dark bg */
+}
+
+.custom-cursor.hover {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(234, 88, 12, 0.2); /* Saffron tint */
+    border-color: transparent;
+}
+
+/* ==========================================================================
+   Dual Header
+   ========================================================================== */
+.header-modern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-top {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo-icon { font-size: 2.5rem; }
+.logo-text h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; }
+
+.main-nav .nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.main-nav a:hover {
+    color: var(--secondary);
+}
+
+.mobile-nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 2rem;
+    cursor: none;
+}
+
+.header-bottom {
+    background-color: var(--secondary);
+    padding: 12px 0;
+}
+
+.sub-nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.sub-nav-links a {
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.sub-nav-links a:hover { opacity: 0.8; }
+
+/* ==========================================================================
+   Bold Hero Section (Parallax + Kinetic Text)
+   ========================================================================== */
+.hero-bold {
+    position: relative;
+    z-index: 1;
+    height: 95vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    margin-top: 110px;
+}
+
+.hero-bg {
+    position: absolute;
+    top: -10%; /* Offset for parallax */
+    left: 0;
+    width: 100%;
+    height: 120%; /* Extra height for parallax */
+    z-index: -1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6); /* Darker overlay for ultra premium */
+}
+
+.hero-content-bold {
+    color: var(--white);
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+}
+
+.kinetic-text-mask {
+    overflow: hidden; /* Key for the sliding text reveal */
+    margin-bottom: -10px;
+}
+
+.massive-text {
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1;
+    transform: translateY(100%); /* Initial state hidden below */
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.massive-text.active {
+    transform: translateY(0);
+}
+
+.hero-desc {
+    font-size: 1.2rem;
+    font-weight: 500;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+/* Magnetic Button */
+.hero-actions {
+    margin-top: 40px;
+}
+
+.btn-magnetic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 40px;
+    background-color: var(--secondary);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50px; /* Pill shape */
+    transition: background-color 0.3s, transform 0.2s ease-out; /* Note: Transform handled by JS */
+    will-change: transform;
+}
+
+.btn-magnetic:hover {
+    background-color: #c2410c; /* Darker saffron */
+}
+
+/* ==========================================================================
+   Bento Grid (Campus Life)
+   ========================================================================== */
+.bento-section {
+    background-color: var(--bg-light);
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px;
+    gap: 15px;
+}
+
+.bento-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(0); /* Hardware acceleration */
+}
+
+.bento-large { grid-column: span 2; grid-row: span 2; }
+.bento-tall { grid-column: span 1; grid-row: span 2; }
+.bento-wide { grid-column: span 2; grid-row: span 1; }
+.bento-small { grid-column: span 1; grid-row: span 1; }
+
+.bento-item img {
+    position: absolute;
+    top: -5%;
+    left: 0;
+    width: 100%;
+    height: 110%; /* Parallax breathing room */
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+}
+
+.bento-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.bento-overlay {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.bento-overlay h2 {
+    color: var(--white);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+.bento-large .bento-overlay h2 { font-size: 2.2rem; }
+.bento-small .bento-overlay h2 { font-size: 1.2rem; }
+
+.bento-item:hover img {
+    transform: scale(1.05); /* Subtle zoom */
+}
+
+.bento-item:hover::before {
+    background: rgba(30, 58, 138, 0.7); /* Navy fade */
+}
+
+.bento-item:hover .bento-overlay {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Endless Photo Marquee
+   ========================================================================== */
+.marquee-section {
+    background-color: var(--dark);
+    padding: 40px 0;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 15px;
+    width: max-content;
+    animation: marquee-scroll 40s linear infinite;
+}
+
+.marquee-track img {
+    height: 200px;
+    width: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.marquee-track img:hover {
+    opacity: 1;
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Spotlight Section (Split)
+   ========================================================================== */
+.spotlight-section {
+    display: flex;
+    min-height: 600px;
+    background-color: var(--bg-light);
+}
+
+.spotlight-image {
+    flex: 1;
+    overflow: hidden;
+}
+
+.spotlight-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotlight-content {
+    flex: 1;
+    padding: 80px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--dark);
+    color: var(--white);
+}
+
+.spotlight-content .section-heading {
+    color: var(--white);
+    font-size: 3.5rem;
+}
+
+.quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    font-family: var(--font-heading);
+    margin-bottom: 20px;
+    color: var(--secondary);
+}
+
+.author {
+    font-size: 1rem;
+    color: #94a3b8;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   Facilities Horizontal Scroll (Flex setup)
+   ========================================================================== */
+.facilities-section {
+    background-color: var(--white);
+    overflow: hidden;
+}
+
+.horizontal-scroll-container {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding-bottom: 40px;
+    /* Hide scrollbar for premium look */
+    scrollbar-width: none; 
+}
+.horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.facility-card {
+    flex: 0 0 400px; /* Fixed width cards */
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.facility-card .img-wrapper {
+    height: 500px;
+    overflow: hidden;
+}
+
+.facility-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.facility-card:hover img {
+    transform: scale(1.05);
+}
+
+.facility-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   Stats Grid (Counter style)
+   ========================================================================== */
+.stats-section {
+    background-color: #f8fafc;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+}
+
+.stat-item i {
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--secondary); 
+}
+.stat-symbol {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--secondary);
+}
+
+/* ==========================================================================
+   Masonry Gallery
+   ========================================================================== */
+.masonry-section {
+    background-color: var(--white);
+}
+
+.masonry-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.masonry-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.masonry-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Color-Block Banner
+   ========================================================================== */
+.color-block-banner {
+    display: flex;
+    min-height: 400px;
+    color: var(--white);
+    position: relative;
+}
+
+.block-left {
+    flex: 1;
+    background-color: var(--primary);
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.block-left::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -50px;
+    width: 0;
+    height: 0;
+    border-top: 200px solid transparent;
+    border-bottom: 200px solid transparent;
+    border-left: 50px solid var(--primary);
+    z-index: 10;
+}
+
+.block-left h2 { font-size: 3.5rem; }
+
+.block-right {
+    flex: 1;
+    background-color: var(--accent);
+    padding: 80px 80px 80px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.block-right h3 { font-size: 1.2rem; margin-bottom: 15px; }
+.block-right p { font-size: 1rem; margin-bottom: 20px; line-height: 1.8;}
+
+.read-more {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    display: inline-block;
+    padding: 10px 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer-modern {
+    background-color: var(--dark);
+    color: #94a3b8;
+    padding: 60px 0;
+}
+
+.footer-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-logo-area i { font-size: 3rem; color: var(--white); }
+.footer-logo-area h2 { color: var(--white); font-size: 1.2rem; margin-bottom: 5px; }
+
+.footer-socials { display: flex; gap: 20px; font-size: 1.5rem; }
+.footer-socials a { color: var(--white); }
+.footer-socials a:hover { color: var(--secondary); }
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+.reveal-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+.reveal { opacity: 0; transform: scale(0.95); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+.reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+.reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+
+/* Premium Clip Reveal for Grid */
+.clip-reveal {
+    opacity: 0;
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+    transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s;
+}
+
+.reveal-up.active, .reveal.active, .reveal-left.active, .reveal-right.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+.clip-reveal.active {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .massive-text { font-size: 5rem; }
+    .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .bento-large { grid-column: span 2; grid-row: span 2; }
+    .bento-tall, .bento-small { grid-column: span 1; grid-row: span 1; }
+    .bento-wide { grid-column: span 2; grid-row: span 1; }
+    .spotlight-section { flex-direction: column; }
+    .masonry-grid { column-count: 2; }
+    .block-left::after { display: none; }
+    .color-block-banner { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+    .custom-cursor { display: none; } /* Disable custom cursor on mobile */
+    html, a, button { cursor: auto; }
+    
+    .section-padding { padding: 50px 0; }
+    .section-heading { font-size: 2.2rem; margin-bottom: 30px; }
+    
+    .header-bottom { display: none; }
+    
+    /* Mobile Navigation Full-screen Overlay */
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(15, 23, 42, 0.98); /* Premium dark overlay */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        backdrop-filter: blur(10px);
+    }
+    
+    .main-nav.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .main-nav .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .main-nav a {
+        font-size: 1.5rem;
+        color: var(--white);
+    }
+    
+    .mobile-nav-toggle { 
+        display: block; 
+        z-index: 1001; /* Above the overlay */
+        position: relative;
+    }
+    
+    /* Hero Section */
+    .hero-bold { margin-top: 70px; height: 70vh; min-height: 500px; }
+    .massive-text { font-size: clamp(3rem, 12vw, 4.5rem); }
+    .hero-desc { font-size: 1rem; padding: 0 15px; }
+    
+    /* Grid & Layouts */
+    .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+    .bento-large, .bento-tall, .bento-wide, .bento-small { grid-column: span 1; grid-row: span 1; }
+    
+    .spotlight-content { padding: 40px 20px; }
+    .spotlight-content .section-heading { font-size: 2.5rem; }
+    .quote { font-size: 1.2rem; }
+    
+    /* Horizontal scroll cards */
+    .facility-card { flex: 0 0 85vw; }
+    .facility-card .img-wrapper { height: 350px; }
+    
+    /* Stats grid */
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-number { font-size: 2.5rem; }
+    .stat-symbol { font-size: 1.5rem; }
+    .stat-item i { font-size: 2.5rem; }
+    
+    /* Color block banner */
+    .block-left { padding: 50px 20px; }
+    .block-left h2 { font-size: 2.2rem; }
+    .block-right { padding: 50px 20px; }
+    
+    .masonry-grid { column-count: 1; }
+    
+    /* Footer */
+    .footer-layout { flex-direction: column; text-align: center; gap: 20px; }
+    .footer-logo-area i { font-size: 2.5rem; }
+    .footer-links-area { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+}
